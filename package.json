@@ -1,0 +1,15 @@
+{
+  "name": "meu-semestre-ufpi",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Planejadores de 2027.1 com contas por usuário",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/app.test.mjs",
+    "atualizar": "node sigaa.mjs"
+  }
+}

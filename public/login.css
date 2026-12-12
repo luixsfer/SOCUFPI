@@ -1,0 +1,29 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f0f4f7;color:#153448;font:16px/1.47 system-ui,sans-serif}
+header{background:#fff;border-bottom:1px solid #dae5eb}
+.bar,.brand,.tabs,.field{display:flex;align-items:center}
+.bar{margin:auto;width:min(92%,960px);height:76px;justify-content:space-between}
+.brand{font-weight:750;letter-spacing:-.7px;font-size:21px;gap:10px}
+svg{width:38px}.meta{font-size:14px;color:#425f70;font-weight:600}.meta b{color:#006f66;border-left:1px solid #dae5eb;margin-left:12px;padding-left:15px}
+main{display:grid;place-items:center;min-height:calc(100svh - 78px);padding:32px 16px 7vh}
+section{width:min(100%,428px);background:#fff;border-radius:20px;border:1px solid #d8e3ea;box-shadow:0 8px 26px #19394909;padding:34px 36px}
+h1{margin:0;font-size:29px;letter-spacing:-1px;line-height:1.18}
+p{margin:10px 0 22px;color:#496478;font-size:15px}
+.tabs{gap:4px;background:#edf3f5;border-radius:12px;padding:4px}
+input,button{font:inherit;color:inherit;border:0;border-radius:10px;min-height:45px}
+button{cursor:pointer;background:transparent;font-weight:640}
+.tabs button{flex:1 1 0;font-size:15px;min-height:40px}
+.tabs button[aria-pressed=true]{background:white;color:#00685f;box-shadow:0 1px 4px #1534481c}
+label{display:block;font-size:14px;font-weight:640;margin:19px 0 6px}
+input{width:100%;padding:10px 13px;border:1px solid #bdd0db}
+.field{position:relative}
+.field input{padding-right:82px}
+.field button{position:absolute;right:4px;font-size:13px;padding:0 10px;color:#076f66}
+#submit{display:block;width:100%;background:#00776c;color:white;margin-top:24px;min-height:48px}
+#submit:hover{background:#005d55}
+:disabled{cursor:default;opacity:.65}
+:focus-visible{outline:3px solid #2e9b99;outline-offset:2px}
+.note,small{font-size:13px;color:#536e80}
+.note{margin:21px 0 0;border-top:1px solid #e4eaef;padding-top:16px}
+#warning:not(:empty){margin-top:14px;color:#983722;background:#fff1e9;border-radius:10px;font-size:14px;padding:12px}
+@media(max-width:520px){.meta span{display:none}.bar{height:62px}.brand{font-size:18px;gap:6px}svg{width:32px}main{padding-top:24px;min-height:calc(100svh - 64px)}section{padding:24px 21px}h1{font-size:25px}}

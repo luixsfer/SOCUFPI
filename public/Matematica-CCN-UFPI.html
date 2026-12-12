@@ -1,0 +1,708 @@
+<!doctype html><html lang="pt-BR"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Matemática · Bacharelado • Meu semestre</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f4f7;color:#153448;font:15px/1.4 system-ui,sans-serif}button,input,select{font:inherit;color:inherit;border:1px solid #cddbe2;background:white;padding:10px 13px;border-radius:10px;max-width:100%}button,summary,label,select{cursor:pointer}button{font-weight:600;font-size:14px}button:hover:not(:disabled){border-color:#008576;box-shadow:0 2px 6px #1a38541a}button:disabled{cursor:not-allowed;background:#e5eaee;color:#5a6771}a{color:#006a68}h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,3vw,36px);letter-spacing:-1.1px}h2{font-size:21px;letter-spacing:-.4px}h3{font-size:16px}small,.hint{font-size:13px;color:#536b7b}header{background:#192c51;color:white}header>div,nav>div,main,footer{max-width:1600px;margin:auto;padding:20px 3%}header small{color:#c7d9ff;letter-spacing:1.6px;font-weight:700;font-size:11px}.bar,header>div,.line{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.bar,header>div{justify-content:space-between}.metric{min-width:128px;border-left:1px solid #527185;padding:0 16px;font-size:13px;color:#c9deeb}.metric b{display:block;color:white;font-size:22px}nav{background:white;position:sticky;top:0;z-index:4;border-bottom:1px solid #d6e2e7}nav>div{display:flex;padding-block:0;overflow:auto}nav button{border:0;white-space:nowrap;padding:15px;border-radius:0;border-bottom:3px solid white}nav .on{border-color:#007e70;color:#006d63}.primary{background:#3855a2;border-color:#3855a2;color:white}.soft{background:#e3f5ef;color:#006859;border-color:#a4d9c8}.red{color:#a13b22}.note,.box,.opt{background:white;border:1px solid #dbe5ea;padding:16px;border-radius:14px;margin:12px 0}.note{background:#e1eeF7;color:#1b526e;font-size:14px;border:0}.warn{color:#884515;background:#fff0da}.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}.card{text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:6px;min-height:144px;position:relative;border:1px solid #dae3e9;border-top:4px solid var(--c);padding:11px;overflow-wrap:anywhere}.card b{font-size:14px;line-height:1.23;flex:1}.card small{font-weight:500;font-size:12px}.card .tag{font-size:11px;color:var(--c);font-weight:750;display:flex;justify-content:space-between;gap:6px;width:100%}.status{font-size:12px;background:#e4f6ee;color:#07634f;border-radius:7px;padding:4px 7px}.blocked{background:#e6ecef;color:#5c7080;border-top-color:#b6c7cf}.blocked .status{background:#d7e2e9;color:#475e70}.done{background:#daf4ea;border-color:#87c6b6}.chosen{background:#193f5a;color:white;border-color:#193f5a}.chosen .tag,.chosen small{color:#ddf6fd}.chosen .status{color:white;background:#326281}.conflict .status,.unknown .status{background:#ffedd8;color:#8e4514}.period{margin-top:20px;margin-bottom:9px}.period button,.tiny{padding:6px 10px;font-size:12px}.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:12px 0}.legend span{border-left:4px solid var(--c);padding-left:7px;font-size:12px}.scroll{overflow:auto;border-radius:12px;background:white;border:1px solid #d4e1e6}table{width:100%;min-width:830px;border-spacing:0;table-layout:fixed}th,td{border-bottom:1px solid #deeaef;border-right:1px solid #deeaef;padding:2px;height:41px}th{background:#193f56;color:white;font-size:13px}th:first-child{position:sticky;left:0;width:106px;z-index:1}tbody th{background:#f9fcfd;color:#244356}th small{font-size:11px;font-weight:400}td button{padding:5px 2px;width:100%;height:100%;border-radius:6px;font-size:12px;line-height:1.22;border:0}td .free{background:transparent;color:#a8bfcb}td .free:hover{background:#e5f2f4}td .taken{background:var(--c);color:white}td .busy{background:#ffe8d5;color:#8f4514}.shift td,.shift th{border-top:3px solid #a6c4d2}.schedule{display:grid;grid-template-columns:minmax(0,1fr) 305px;gap:14px;margin-top:14px}.side{margin:0;align-self:start}.item{padding:10px 0;border-bottom:1px solid #dce5eb}.item button{padding:3px 0;border:none;text-align:left}.item p{font-size:13px}.sep{height:1px;background:#e2e9ec;margin:16px 0}.shade{position:fixed;inset:0;background:#0e253c9e;z-index:10;display:flex;align-items:center;justify-content:center;padding:12px}.panel{background:#f6f9fa;max-height:94vh;max-height:94dvh;overflow:auto;width:min(610px,100%);border-radius:18px;padding:18px;overscroll-behavior:contain}.panel h2{margin:6px 0 12px}.panel h3{margin:14px 0 6px}.panel button{font-size:13px}.opt{padding:12px}.opt p{margin:4px 0;font-size:14px}.opt a{font-size:12px}.pill{font-weight:600;font-size:12px;padding:4px 8px;border-radius:6px;color:#285270;background:#dfebf3}.panel .link{font-size:12px;padding:6px 9px;text-align:left}.box>p,details>p{margin:8px 0}summary{font-weight:650}footer{font-size:13px;line-height:1.9;padding-bottom:65px}#msg{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;z-index:30;color:white;background:#15374e;box-shadow:0 3px 15px #15374e44;padding:12px 17px;border-radius:12px}#msg:empty,[hidden]{display:none!important}progress{width:100%;accent-color:#008375}input[type=checkbox]{accent-color:#3855a2;width:18px;height:18px;vertical-align:middle}
+@media(max-width:1200px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.schedule{display:block}.side{margin-top:12px}}
+@media(max-width:720px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}nav button{font-size:13px;padding:12px 8px}.metric{padding:0 9px;min-width:0;font-size:11px}.metric b{font-size:18px}header>div{padding-block:13px}.card{padding:9px;min-height:150px}.bar{gap:7px}main{padding-top:13px}.panel{padding:13px}.period h3{font-size:15px}.shade{padding:6px}.line{gap:6px}input[type=search]{width:100%}table{min-width:695px}th:first-child{width:86px}.box{padding:12px}.note{padding:12px}.period button{font-size:11px}}
+@media print{nav,header,.noPrint,footer,.free,.side button.tiny,#msg,.shade{display:none!important}body{background:white}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}main{padding:0}.schedule{display:block}td,th{height:32px}table{min-width:0}.scroll{overflow:visible}.side{break-before:page}}
+#welcome{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:22px 14px;background:radial-gradient(ellipse at top left,#445db4,transparent 60%),#182440}
+#identity{width:min(100%,460px);min-width:0;background:white;border-radius:22px;padding:clamp(20px,5vw,36px);box-shadow:0 16px 70px #05172855}
+#identity h1{font-size:28px;margin:8px 0}#identity p{margin:10px 0 16px}#identity label{display:block;font-weight:650;margin:12px 0 6px}
+#identity input,#enter{width:100%;font-size:16px;padding:13px}#identity input:focus{outline:3px solid #9ee0d8}
+#enter{margin-top:14px}#identity .brand{font-size:11px;letter-spacing:1.4px;color:#3855a2;font-weight:750}
+#people{margin-top:10px;overflow-wrap:anywhere}#people button{overflow-wrap:anywhere;text-align:left}
+#profileBar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:7px}
+#profileBar button{background:#21475e;color:white;border:1px solid #507385;padding:6px 10px;font-size:13px;overflow-wrap:anywhere}
+#saveBadge{letter-spacing:0;font-size:12px}#problem{font-size:14px;margin-top:6px}#identity .note{margin-bottom:0}
+
+#identity{width:100%;max-width:480px;margin:auto;padding:clamp(14px,4vw,30px)}
+#welcome{grid-template-columns:minmax(0,1fr);padding:14px 10px}
+#identity h1{font-size:24px;margin:8px 0 14px}
+#identity button{touch-action:manipulation;min-height:44px}
+#people{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));margin:8px 0 15px}
+#people button{padding:12px}
+#quick,#create,#enter{width:100%;margin-top:8px}
+#identity #info{font-size:13px;margin-top:16px;padding:12px}
+#pickName{background:#eff4f7;border-radius:12px;padding:12px 14px;min-height:50px;margin:8px 0 12px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:18px;line-height:1.4;font-weight:650}
+#pickName:empty:before{content:"Seu nome";color:#567180;font-weight:400}
+#pickName:after{content:'';border-right:2px solid #33857c;margin-left:2px}
+#keys{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px clamp(2px,0.8vw,4px)}
+#keys button{font-size:clamp(15px,4.3vw,18px);padding:0;min-width:0;user-select:none;border-radius:7px;box-shadow:0 2px 0 #d8e3ea;touch-action:manipulation}
+#keys .wide{grid-column:span 2}
+#keys .action{grid-column:span 3;font-size:14px;background:#e1ebf2}
+#keys .space{grid-column:span 5;font-size:14px}
+#keys button:active{background:#cbe6f7;box-shadow:none;transform:translateY(2px)}
+@media(max-width:420px){#identity{padding:14px 9px}#welcome{padding:10px 5px}#keys button{min-height:46px}}
+#identity #problem{margin:8px 0;color:#963413}
+#identity #back{font-size:13px;padding:5px 10px}
+#identity #help{margin:8px 0;font-size:14px}
+#identity #recent h3{font-size:14px}
+body{font-size:16px}#welcome[hidden],#planner[hidden],#profileBar[hidden]{display:none!important}
+#simple details p{border-bottom:1px solid #dfe8ec;padding:8px 0}
+#profileBar button,.status,.card small{font-size:14px}
+#returnGrid{width:100%;margin:0 0 14px}
+#quick{font-size:15px}
+.courses{display:flex;gap:8px;align-items:center;background:#0f243a;padding:8px max(3%,calc((100% - 1500px)/2));font-size:14px}
+.courses a{padding:8px 12px;border-radius:7px;color:#e2f4fa;text-decoration:none;font-weight:bold}.courses a[aria-current]{color:#14334a;background:white}
+@media print{.courses{display:none}}
+
+.periodActions{display:inline-flex;align-items:center;gap:6px}
+.period .periodActions button{min-height:44px;font-size:14px;touch-action:manipulation}
+.period .periodActions .periodDone{padding:8px 13px}
+.period .periodActions .periodDone:disabled{background:#dbf4eb;color:#145c50;border-color:#a9ded1;cursor:default}
+.period .periodActions .periodClear{padding:0;width:44px;font-size:25px;line-height:1;color:#973e30;border-color:#e3c5be}
+.period .periodActions .periodClear:disabled{color:#8295a1;background:transparent;border-color:#d5dfe3;cursor:default}
+#msg:not(:empty){display:flex;align-items:center;gap:12px;font-size:14px}
+#msg button{color:#12364b;padding:9px 12px;min-height:42px}
+.period .periodActions .periodDone.locked:disabled{background:#e7edf2;color:#516577;border-color:#ccd9e1;cursor:not-allowed}
+.period .periodActions .periodDone.locked:before{content:'';display:inline-block;vertical-align:-1px;width:14px;height:14px;margin-right:6px;background:linear-gradient(#516577,#516577) center bottom / 12px 9px no-repeat,radial-gradient(ellipse at center,transparent 30%,#516577 36% 60%,transparent 65%) center top / 11px 11px no-repeat}
+.weekControls,.weekActions,.weekToggle{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.weekControls{justify-content:space-between;margin:12px 0 8px}
+.weekToggle{background:#dbe6ed;border-radius:12px;padding:4px}
+.weekToggle button{background:transparent;border-color:transparent}
+.weekToggle button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #203e5426}
+.weekControls button,#weekFocus button{min-height:42px;font-size:14px;padding:8px 10px}
+#weekPicture{display:none}
+#weekLayout.fits .scroll{display:none}
+#weekLayout.fits #weekPicture{display:block;cursor:pointer;width:100%;max-width:660px;height:auto;margin:0 auto;border-radius:10px;box-shadow:0 2px 9px #1732491c}
+#weekLayout.fits{max-width:990px;margin:10px auto}
+#weekFocus{display:flex;flex-direction:column;position:fixed;inset:0;z-index:70;background:#fff;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.weekFrame{flex:1;display:flex;align-items:center;justify-content:center;min-height:0}
+#weekLarge{display:block;max-height:100%;max-width:100%;width:100%;height:100%;object-fit:contain}
+#weekFocus .weekActions{justify-content:center;flex-shrink:0;padding:8px 0;border-top:1px solid #dce4eb}
+#weekTip{font-size:14px;color:#38566b}
+.weekNotes{margin-top:10px}.weekNotes .note{padding:8px 10px;margin:6px 0 10px}
+@media screen and (max-width:720px){
+ .weekControls>*{width:100%;justify-content:space-between}
+ .weekControls button{padding:8px 4px;flex:1;font-size:13px;white-space:nowrap}
+ .weekActions{gap:3px}
+ .weekActions button{flex:auto;font-size:13px}
+ #weekLayout.fits #weekPicture{width:104%;max-width:104%;margin:0 -2%}
+ .weekNotes{font-size:14px}
+}
+@media screen and (max-width:345px){.weekControls .weekActions button{flex-basis:47%}}
+@media print{
+ @page{size:A4 portrait;margin:9mm}
+ body.weekPrint,body.weekPrint #planner,body.weekPrint main,body.weekPrint #content,body.weekPrint #weekLayout{
+  display:block!important;overflow:visible!important;width:100%!important;max-width:none!important;height:auto!important;margin:0!important;padding:0!important;border:0!important}
+ body.weekPrint #content>*:not(#weekLayout),body.weekPrint #weekLayout>*:not(#weekPicture),body.weekPrint #tools,body.weekPrint #overlay,body.weekPrint #welcome{display:none!important}
+ body.weekPrint #weekLayout #weekPicture{display:block!important;margin:0 auto!important;width:100%!important;max-width:100%!important;max-height:96vh!important;height:96vh!important;object-fit:contain!important;box-shadow:none!important;border:0!important;break-inside:avoid}
+ th:first-child{position:static!important;left:auto!important}
+}
+
+.multiIntro,.multiHelp,.autoResult,.finishBar,.multiFooter{font-size:14px;border-radius:13px}
+.multiIntro,.finishBar,.multiFooter{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.multiIntro{margin:12px 0}
+.multiHelp,.finishBar,.autoResult{margin:12px 0;padding:12px;background:white;border:1px solid #cbdde4}
+.multiHelp,.autoResult{border-color:#b5dfd4;background:#e6f6f1;color:#0f564c}
+.finishBar{justify-content:space-between}
+.finishBar small,.autoResult small{display:block}
+.multiFooter{position:fixed;width:min(94vw,705px);bottom:calc(10px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);z-index:7;background:#12354c;color:white;padding:12px 14px;justify-content:space-between;box-shadow:0 4px 25px #12354c4d}
+.multiFooter button:not(.primary),.multiFooter button:disabled{color:#14354a}
+.multiFooter button.primary:enabled{background:#8be8d4;color:#083f37}
+.multiFooter button,.multiIntro button,.finishBar button,.autoResult .bar button,.autoPick,.period .line button{touch-action:manipulation;min-height:44px;font-size:14px}
+.multiCard{touch-action:manipulation;scroll-margin-block:70px 145px}
+.multiCard .multiCheck{font-size:13px;color:#00695d}
+.multiCard[aria-pressed=true]{background:#e1f7ef;border-color:#00776b;box-shadow:inset 0 0 0 1px #00776b}
+.multiCard:disabled{background:#e7edf0;border-top-color:#beccd3}
+.multiCard:disabled .multiCheck{color:#546874}
+.autoResult{scroll-margin-top:68px}
+.autoResult details{margin-top:8px}
+.autoResult summary{padding:7px 0}
+.autoResult details>div{border-top:1px solid #c8e5dd;padding:8px 0}
+.autoResult .link{color:#00665d;background:none;border:none;padding:4px 0;text-align:left;text-decoration:underline}
+#content .autoPick:disabled{color:#40645b;background:#e2efe9;border-color:#c7e0d9}
+#planner.picking #content{padding-bottom:130px}
+#planner.picking #tools>.note{display:none}
+@media(max-width:720px){
+ .period>.line,.period .periodActions{width:100%}
+ .period>.line>h3{width:100%;margin-bottom:3px}
+ .period .line button{font-size:13px;padding:7px 8px}
+ .period .line .autoPick,.period .periodActions .periodDone,.finishBar button{flex:1 1 auto}
+ .multiIntro small{flex:1 1 145px}
+ .multiFooter{padding:9px 10px;gap:6px;justify-content:center}
+ .multiFooter>.line{width:100%;display:grid;grid-template-columns:auto 1fr}
+ .multiFooter button{font-size:13px;padding:7px}
+ .selectionCount{font-size:13px}
+ .finishBar>div{width:100%;display:flex;align-items:center;gap:5px 10px;flex-wrap:wrap;justify-content:space-between}
+ .autoResult .bar button{font-size:13px;padding:7px 9px}
+}
+#loading{margin:12vh auto;text-align:center}#syncError:not([hidden]){margin:0 auto;padding:14px 4%;background:#fff2d6;color:#563909;display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:14px;position:sticky;top:0;z-index:300}#syncError button{font-size:14px;padding:7px 10px}#accountName{font-size:14px;overflow-wrap:anywhere;max-width:100%}#profileBar{gap:8px}#saveBadge{font-size:13px}#planner[hidden]{display:none!important}#profileBar button{min-height:34px} @media print{#syncError,#profileBar{display:none!important}}
+.slotCode,.slotSource{display:block;overflow-wrap:anywhere}
+.slotCode{font-weight:650}
+.card small{line-height:1.38}
+.slotSource{font-size:11px}
+.card:not(.chosen) .slotSource{color:#465f71}
+.historyInfo{font-size:13px;color:#536b7b;line-height:1.55;margin:5px 0}
+.recurrence{font-weight:650;color:#714511}
+.terms{margin:3px 0}
+.terms a,.historyInfo>a{font-size:13px}
+.terms summary{width:fit-content;color:#006a68}
+.terms div{padding:5px 0;line-height:1.9}
+.terms a{white-space:nowrap}
+.opt .pill.past{background:#fff0d8;color:#774609}
+.opt .pill.confirmed{background:#dff4ee;color:#085c4e}
+.opt .bar>b{overflow-wrap:anywhere}
+input[data-filter]{accent-color:#00776b;vertical-align:middle;margin:0 4px 1px 0;width:16px;height:16px}
+</style><body data-course="matematica" data-source="https://sigaa.ufpi.br/sigaa/public/curso/turmas.jsf?id=74260&lc=pt_BR">
+ <div id="loading" role="status">Abrindo seu planejamento…</div>
+ <div id="syncError" role="alert" hidden></div>
+ <div id="planner" hidden>
+<header><div><div><small>UFPI &nbsp; / &nbsp; TERESINA &nbsp; · &nbsp; 2027.1</small><h1>Matemática · Bacharelado</h1><div id="profileBar" hidden><button onclick="leaveCourse(false)">‹ Cursos</button><span id="accountName"></span><button onclick="leaveCourse(true)">Sair</button><small role="status" id="saveBadge"></small></div></div><div class=line id=stats></div></div></header>
+<nav><div id=tabs></div></nav>
+<main><div id=tools></div><div id=content></div></main>
+<footer><b>UFPI · Teresina · Matriz consultada em 11/12/2026</b> &nbsp; / &nbsp; <a target=_blank rel="noopener noreferrer" href="https://ufpi.br/images/Portarias%202026/CEPEX%20989.pdf">Resolução CEPEX 989/2026 · PPC e matriz</a> &nbsp; / &nbsp; <a target=_blank rel="noopener noreferrer" href="https://ufpi.br/arquivos_download/arquivos/sigaahorario.pdf">Horários da graduação</a> &nbsp; / &nbsp; <a target=_blank rel="noopener noreferrer" href="https://sigaa.ufpi.br/sigaa/public/curso/turmas.jsf?id=74260&lc=pt_BR">Consultar turmas</a><p>Planejamento para a matriz de 2026. Confirme no SIGAA seu vínculo curricular, as vagas, os pré-requisitos, as equivalências e os horários de 2027.1.</p><p id=saving></p></footer></div>
+<div id=overlay></div><div id=msg role=status></div><script>
+const d=[["DMAT/CCN101","Seminário de Introdução ao Curso",15,1,0,"-"],["DMAT/CCN049","Elementos de Matemática",90,1,0,"-"],["DMAT/CCN050","Lógica e Teoria dos Conjuntos",90,1,0,"-"],["DMAT/CCN060","Matemática Discreta",60,1,0,"-"],["DFI0254","Introdução à Metodologia Científica",60,1,0,"-"],["DMAT/CCN051","Geometria Euclidiana",90,2,0,"3"],["DMAT/CCN052","Geometria Analítica",90,2,0,"-"],["DMAT/CCN054","Cálculo Diferencial e Integral I",90,2,0,"2"],["CLE0187","Inglês Técnico e Científico",60,2,0,"-"],["DMAT/CCN057","Cálculo Diferencial e Integral II",90,3,0,"8"],["DMAT/CCN055","Álgebra Linear I",90,3,0,"7"],["DC/CCN012","Algoritmos e Programação",60,3,0,"-"],["DMAT/CCN053","Fundamentos de Matemática Elementar",90,3,0,"2,3"],["DMAT/CCN075","Álgebra Linear II",60,4,0,"11"],["DMAT/CCN083","Cálculo Numérico",60,4,0,"10"],["DMAT/CCN058","Cálculo Diferencial e Integral III",90,4,0,"10"],["DMAT/CCN056","Teoria dos Números",60,4,0,"13"],["CGBEST/CCN016","Probabilidade e Estatística",60,5,0,"8"],["DFI0192","Física I - M",90,5,0,"8"],["DMAT/CCN061","Análise I",90,5,0,"10"],["DMAT/CCN085","Análise II",90,6,0,"20"],["CGBEST/Novo","Introdução à Ciência de Dados",60,6,0,"18"],["DMAT/CCN062","Equações Diferenciais Ordinárias",90,6,0,"11,10"],["DFI0193","Física II - M",90,6,0,"19"],["DMAT/CCN071","Otimização",60,7,0,"11,20"],["DMAT/CCN073","Variáveis Complexas",90,7,0,"16"],["DMAT/CCN059","Introdução às Estruturas Algébricas",90,7,0,"11,17"],["DMAT/CCN086","Topologia dos Espaços Métricos",60,7,0,"21,10"],["DMAT/CCN074","Medida e Integração na Reta",90,8,0,"20"],["DMAT/CCN070","Introdução às Equações Diferenciais Parciais",60,8,0,"16,23"],["DMAT/CCN087","Geometria Diferencial",90,8,0,"21"],["DMAT/CCN064","Recursos Educacionais em Matemática",30,2,1,"-"],["DMAT/CCN066","Construções Geométricas",60,3,1,"6"],["DMAT/CCN065","Matemática Comercial e Financeira",90,3,1,"2"],["DMAT/CCN067","Resoluções de Problemas e Textos Matemáticos",60,7,1,"23"],["CGBEST/CCN009","Probabilidade e Estatística II",60,6,1,"18"],["CGB0039","Processos Estocásticos",60,7,1,"36"],["DMAT/CCN068","Álgebra Linear Computacional",60,6,1,"11"],["DMAT/CCN069","Introdução aos Sistemas Dinâmicos",90,7,1,"11,20"],["DMAT/CCN084","História da Matemática",60,5,1,"-"],["DIE0067","Programação Linear I",60,6,1,"12,11"],["DFIS/CCN023","Mecânica Clássica",60,6,1,"19,23"],["DFE0073","Prática Desportiva I",30,2,1,"-"],["DFIS/CCN022","Fundamentos de Relatividade",30,7,1,"24"],["LIBRAS010","Libras – Língua Brasileira de Sinais",60,3,1,"-"],["Novo/DMAT","Introdução à Topologia Geral",60,7,1,"20,11"],["DMAT/CCN072","Análise Convexa",60,7,1,"11,20"]],colors=['#5844a0','#1c6293','#b15616','#007565','#92415e','#465976'],areas=['Cálculo e análise','Álgebra e fundamentos','Geometria e topologia','Computação e aplicações','Física e estatística','Formação geral']
+function area(n){return [[8,10,16,20,21,23,26,29,30,39,47],[2,3,4,11,13,14,17,27,35],[6,7,28,31,33,46],[12,15,22,25,34,38,41],[18,19,24,36,37,42,44]].findIndex(a=>a.includes(n))}
+
+const times=[[{"code":"6T2","url":"https://www.sigadmin.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1466111","sem":["2024.2","2024.1"],"old":"DMA0061"},{"code":"4T2","url":"https://www.sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1074867","sem":["2023.2"],"old":"DMA0061"},{"code":"2T6","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1492512","sem":["2023.2"],"old":"DMA0061"},{"code":"2T5","url":"https://www.sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1074867","sem":["2023.1"],"old":"DMA0061"},{"code":"2M3","url":"https://www.sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1074867","sem":["2023.1"],"old":"DMA0061"}],[{"code":"246M56","url":"https://www.sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1074867","sem":["2026.2","2025.2"],"old":""},{"code":"246M34","url":"https://sipac.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1930139","sem":["2026.1"],"old":""},{"code":"246T56","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1391774","sem":["2026.1"],"old":""},{"code":"246N34","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1492512","sem":["2024.2"],"old":""}],[{"code":"246N12","url":"https://www.sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=2240233","sem":["2026.2","2025.2","2024.2"],"old":""},{"code":"246M56","url":"https://www.sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1551407","sem":["2026.1"],"old":""},{"code":"356M34","url":"https://www.sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=2059142","sem":["2025.1"],"old":""},{"code":"246T34","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1377873","sem":["2025.1"],"old":""}],[{"code":"35M34","url":"https://sipac.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1930139","sem":["2025.2","2024.2","2023.2"],"old":"DMA0092"},{"code":"35N34","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1728586","sem":["2026.1","2023.1"],"old":"DMA0092"},{"code":"7M3456","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1220170","sem":["2025.1","2024.2"],"old":"DMA0092"},{"code":"35T56","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1220170","sem":["2025.2"],"old":"DMA0092"}],[{"code":"35M34","url":"https://www.sigadmin.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1425546","sem":["2026.2","2026.1","2025.2","2025.1","2024.2","2024.1","2023.2","2023.1"],"old":""},{"code":"35T34","url":"https://www.sigadmin.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1425546","sem":["2026.2","2026.1","2025.2","2025.1","2024.1","2023.2","2023.1"],"old":""},{"code":"4M3456","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1571966","sem":["2026.2","2026.1","2025.2","2025.1","2024.2","2024.1"],"old":""},{"code":"35N12","url":"https://www.sigadmin.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1512641","sem":["2026.2","2025.1","2024.2","2024.1","2023.2","2023.1"],"old":""},{"code":"35M56","url":"https://www.sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1351991","sem":["2026.2","2026.1","2025.1","2024.2","2023.2"],"old":""},{"code":"35N34","url":"https://www.sigadmin.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1512641","sem":["2026.2","2023.2"],"old":""},{"code":"24T56","url":"https://www.sigadmin.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1512641","sem":["2026.1","2025.2"],"old":""},{"code":"2T3456","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=3389954","sem":["2025.1"],"old":""},{"code":"2N1234","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1571966","sem":["2023.2"],"old":""},{"code":"4N1234","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1571966","sem":["2023.2"],"old":""}],[{"code":"246M34","url":"https://www.sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1551407","sem":["2026.2","2026.1","2025.2"],"old":""},{"code":"246N12","url":"https://www.sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=2801415","sem":["2026.1","2025.1"],"old":""},{"code":"246T34","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1391774","sem":["2025.2"],"old":""}],[{"code":"246T56","url":"https://www.sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1074867","sem":["2026.2","2025.2"],"old":""},{"code":"246T34","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1377873","sem":["2026.2"],"old":""},{"code":"246N34","url":"https://www.sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1223720","sem":["2025.1"],"old":""}],[{"code":"246M56","url":"https://www.sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=2971665","sem":["2026.2"],"old":""},{"code":"246N12","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1728586","sem":["2026.2"],"old":""},{"code":"246T56","url":"https://www.sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1223720","sem":["2026.1"],"old":""}],[{"code":"35T56","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1192205","sem":["2027.1","2026.1","2024.2"],"old":""},{"code":"35T34","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1323576","sem":["2026.2","2026.1","2025.2","2025.1","2024.1","2023.2"],"old":""},{"code":"24M34","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1210460","sem":["2026.2","2026.1","2025.2","2024.2","2024.1","2023.2"],"old":""},{"code":"24T56","url":"https://www.sigadmin.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1320112","sem":["2026.2","2026.1","2025.1","2024.1","2023.1"],"old":""},{"code":"35N12","url":"https://www.sigadmin.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1320112","sem":["2026.2","2025.2","2025.1","2023.2"],"old":""},{"code":"24T34","url":"https://www.sigadmin.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1320112","sem":["2026.1","2025.2","2024.1"],"old":""},{"code":"35M34","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1624524","sem":["2025.1"],"old":""},{"code":"35M56","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1624524","sem":["2024.2"],"old":""}],[{"code":"246T56","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1377873","sem":["2026.2"],"old":""},{"code":"246N12","url":"https://www.sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1074867","sem":["2026.1"],"old":""}],[{"code":"246T34","url":"https://www.sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=2102164","sem":["2026.2"],"old":""},{"code":"246N34","url":"https://www.sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=3475722","sem":["2026.1"],"old":""}],[{"code":"46T34","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=3507880","sem":["2026.1","2025.2"],"old":""},{"code":"35N12","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=3507880","sem":["2026.1"],"old":""},{"code":"35M56","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=2301250","sem":["2024.1"],"old":""}],[{"code":"246T34","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1377873","sem":["2026.1"],"old":""},{"code":"246N34","url":"https://www.sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=2801415","sem":["2025.2"],"old":""}],[{"code":"35M56","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1492512","sem":["2026.2","2026.1","2025.1","2023.2","2023.1"],"old":"DMA0076"},{"code":"24N12","url":"https://www.sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1551407","sem":["2024.2"],"old":"DMA0076"}],[{"code":"35T34","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1146792","sem":["2026.1","2025.1","2024.1"],"old":"DMAT/CCN047"}],[{"code":"246N12","url":"https://www.sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=2801415","sem":["2026.2"],"old":""}],[{"code":"35T34","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1391774","sem":["2026.2"],"old":""},{"code":"35N34","url":"https://www.sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=2971665","sem":["2026.1"],"old":""}],[],[{"code":"246M34","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1167605","sem":["2026.2","2025.1","2024.2","2024.1","2023.2"],"old":""}],[{"code":"246N12","sem":["2026.1","2024.1","2023.1"],"url":"https://www.sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=423480","sources":{"2026.1":"https://www.sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=423480","2024.1":"https://sipac.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1492512","2023.1":"https://www.sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1220170"},"old":"DMA0070"},{"code":"246T34","sem":["2025.2","2024.2","2023.2"],"url":"https://sipac.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1492512","sources":{"2025.2":"https://sipac.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1492512","2024.2":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1224804","2023.2":"https://www.sigadmin.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1349995"},"old":"DMA0070"},{"code":"246M34","sem":["2026.2"],"url":"https://www.sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=2059142","sources":{"2026.2":"https://www.sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=2059142"},"old":"DMA0070"}],[{"code":"246M56","url":"https://www.sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1223720","sem":["2026.2","2025.2","2024.2","2023.2","2023.1"],"old":"DMA0080"},{"code":"246N34","url":"https://www.sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=2059142","sem":["2025.1"],"old":"DMA0080"},{"code":"246M34","url":"https://www.sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1858579","sem":["2023.1"],"old":"DMA0080"}],[],[{"code":"246M34","url":"https://sipac.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1930139","sem":["2026.2","2025.2","2023.1"],"old":"DMA0071"},{"code":"246N34","url":"https://www.sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=2240233","sem":["2026.2","2025.2"],"old":"DMA0071"},{"code":"246T56","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1492512","sem":["2026.1"],"old":"DMA0071"},{"code":"246M56","url":"https://www.sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1551407","sem":["2025.1"],"old":"DMA0071"}],[{"code":"246T34","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1568901","sem":["2026.1","2024.1","2023.1"],"old":""},{"code":"246N12","url":"https://www.sigadmin.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=422854","sem":["2023.2"],"old":""}],[{"code":"35T34","url":"https://www.sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=2801433","sem":["2026.2","2025.2","2023.2"],"old":"DMA0110"},{"code":"7M3456","url":"https://www.sigadmin.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1331064","sem":["2025.1"],"old":"DMA0110"}],[{"code":"246T56","url":"https://www.sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=2240233","sem":["2026.1","2025.1","2024.1","2023.1"],"old":"DMA0081"}],[{"code":"246N34","url":"https://www.sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=3475722","sem":["2026.2"],"old":""}],[{"code":"35T34","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1377873","sem":["2026.1","2025.1","2024.1"],"old":"DMA0079"},{"code":"7M1234","url":"https://www.sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1858579","sem":["2024.2"],"old":"DMA0079"},{"code":"35T56","url":"https://www.sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=2060014","sem":["2023.2"],"old":"DMA0079"}],[{"code":"246T56","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1492512","sem":["2026.2","2025.2","2024.2","2023.2"],"old":"DMA0084"},{"code":"246M34","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1492512","sem":["2023.2"],"old":"DMA0084"}],[],[{"code":"246T34","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1377873","sem":["2025.2","2023.2"],"old":"DMA0077"}],[],[{"code":"35M34","url":"https://www.sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=2300874","sem":["2025.2","2024.2","2023.2"],"old":"DMA0062"},{"code":"6N1234","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1220170","sem":["2024.1","2023.1"],"old":"DMA0062"},{"code":"35N34","url":"https://www.sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=2060014","sem":["2025.1"],"old":"DMA0062"},{"code":"7M3456","url":"https://www.sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=2060014","sem":["2024.2"],"old":"DMA0062"},{"code":"35T34","url":"https://www.sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=2300874","sem":["2023.2"],"old":"DMA0062"}],[{"code":"246T56","url":"https://www.sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=2801415","sem":["2026.2","2024.2"],"old":"DMA0083"}],[{"code":"35N34","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1063968","sem":["2026.2","2024.2","2023.2"],"old":"DMA0107"},{"code":"35T56","url":"https://www.sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=2971665","sem":["2025.1","2024.1","2023.1"],"old":"DMA0107"},{"code":"35N12","url":"https://www.sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=2059142","sem":["2023.1"],"old":"DMA0107"}],[{"code":"35T34","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=2054640","sem":["2026.1","2025.2","2025.1","2024.2"],"old":""}],[{"code":"35N34","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1566432","sem":["2026.2","2023.2"],"old":""},{"code":"35N12","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1566432","sem":["2025.2"],"old":""},{"code":"46N12","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1566432","sem":["2024.2"],"old":""}],[{"code":"35T34","url":"https://www.sigrh.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=2801433","sem":["2023.2"],"old":"DMA0099"}],[],[{"code":"35T56","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1220170","sem":["2026.2"],"old":""}],[{"code":"24M34","url":"https://www.sigadmin.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=342807","sem":["2025.1","2024.2","2024.1","2023.2","2023.1"],"old":""}],[],[{"code":"35M2","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=423528","sem":["2026.2","2026.1","2025.2","2025.1","2024.2","2024.1","2023.2","2023.1"],"old":"DEF0073"},{"code":"2T56","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1395099","sem":["2025.1","2024.2","2024.1"],"old":"DEF0073"},{"code":"24M2","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1167775","sem":["2023.1"],"old":"DEF0073"}],[],[{"code":"4N1234","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1787345","sem":["2026.2","2025.2","2024.2","2024.1","2023.2","2023.1"],"old":""},{"code":"24M56","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1090999","sem":["2026.2","2026.1","2025.2","2023.2","2023.1"],"old":""},{"code":"2T3456","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1030665","sem":["2026.2","2024.2","2024.1","2023.2","2023.1"],"old":""},{"code":"35M56","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1090999","sem":["2026.2","2025.2","2024.1","2023.1"],"old":""},{"code":"35N12","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=2229924","sem":["2026.1","2025.1","2024.1","2023.1"],"old":""},{"code":"24M34","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1090999","sem":["2026.2","2026.1","2025.2"],"old":""},{"code":"35M34","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1090999","sem":["2026.1","2025.2"],"old":""},{"code":"5N1234","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1067088","sem":["2025.2","2024.2"],"old":""},{"code":"24N12","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1039383","sem":["2025.2","2024.2"],"old":""},{"code":"6M3456","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1090999","sem":["2025.1","2023.1"],"old":""},{"code":"6N1234","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1090999","sem":["2024.2","2023.2"],"old":""},{"code":"24T56","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1090999","sem":["2024.1","2023.1"],"old":""},{"code":"4M3456","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1067088","sem":["2023.2","2023.1"],"old":""},{"code":"6T3456","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=2229924","sem":["2026.2"],"old":""},{"code":"3N1234","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=2295523","sem":["2026.2"],"old":""},{"code":"24T34","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1787345","sem":["2026.1"],"old":""},{"code":"35T34","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1787345","sem":["2026.1"],"old":""},{"code":"3T3456","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1067088","sem":["2024.1"],"old":""},{"code":"4T3456","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1067088","sem":["2024.1"],"old":""},{"code":"35T56","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1090999","sem":["2024.1"],"old":""},{"code":"5T3456","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1090999","sem":["2023.1"],"old":""}],[],[{"code":"35T56","url":"https://sigaa.ufpi.br/sigaa/public/docente/disciplinas.jsf?siape=1146792","sem":["2026.1","2025.1","2024.1","2023.1"],"old":"DMA0109"}]];
+const $=id=>document.getElementById(id),key='ufpi.matematica.2026.sem.271.v1',nums=d.slice(0,47).map((x,i)=>i+1),nameOf=n=>d[n-1][1],req=n=>d[n-1][5].split(',').map(Number).filter(Boolean),sum=a=>a.reduce((s,n)=>s+d[n-1][2],0),color=n=>colors[area(n)]||colors[5],days=['','','Seg','Ter','Qua','Qui','Sex','Sáb'],pad=n=>String(n).padStart(2,'0'),clock=i=>pad(6+i)+'h',slot=i=>'MTN'[Math.floor(i/6)]+(i%6+1),hours=Array.from({length:16},(_,i)=>i),valid=c=>typeof c=='string'&&c.length<=160&&c.split(' ').every(x=>/^[2-7]+(?:[MT][1-6]+|N[1-4]+)$/.test(x)),norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+function slots(c){let a=new Set();for(let block of c.split(' ')){let [,ds,t,hs]=block.match(/^(\d+)([MTN])(\d+)$/);for(let day of ds)for(let hour of hs)a.add(day+t+hour)}return [...a].sort((a,b)=>a[0]-b[0]||idx(a)-idx(b))}
+function idx(s){return 'MTN'.indexOf(s[1])*6+Number(s[2])-1}
+function describe(c){let spans=[];for(let s of slots(c)){let last=spans[spans.length-1];if(last&&last[0]==s[0]&&last[2]==idx(s))last[2]++;else spans.push([s[0],idx(s),idx(s)+1])}return spans.map(([a,b,c])=>days[a]+' '+clock(b)+'–'+clock(c)).join(' · ')}
+const fresh=()=>({course:'mat-2026',ac:0,ace:0,archive:false,done:[],plan:{},manual:{},ok:[],busy:[],strict:false}), current=o=>o.manual||(!o.old&&o.sem[0]=='2027.1')
+let S=fresh(),page=0,filter='all',query='',toast,openN=0,mode=0
+function notify(t){$('msg').textContent=t;clearTimeout(toast);toast=setTimeout(()=>$('msg').textContent='',3600)}
+const paid=n=>S.done.includes(n),planned=()=>Object.keys(S.plan).map(Number),credits=()=>sum(S.done)/15
+function reason(n,together=null){
+if(paid(n))return 'Já concluída'
+if(n==28&&(paid(10)||paid(21)))return ''
+if(n==28)return 'Falta concluir Análise II ou Cálculo Diferencial e Integral II'
+let missing=req(n).filter(x=>!paid(x));return missing.length?'Falta concluir '+missing.map(nameOf).join(' e '):''}
+function options(n){return [...(S.manual[n]||[]).map(code=>({code,manual:true})),...times[n-1]]}
+function clash(n,code){let own=slots(code),other=planned().filter(m=>m!=n)
+for(let s of own){let at=' · '+days[s[0]]+' '+clock(idx(s));if(S.busy.includes(s))return 'Horário reservado'+at;let m=other.find(m=>slots(S.plan[m]).includes(s));if(m)return 'Choque com '+nameOf(m)+at}return ''}
+function state(n){
+if(paid(n))return 'done';if(S.plan[n])return 'chosen';if(reason(n))return 'blocked'
+let a=options(n).filter(o=>available(o));return !a.length?'unknown':a.every(o=>clash(n,o.code))?'conflict':'ready'}
+function refresh(){if($('msg').querySelector('button'))$('msg').textContent='';save();render()}
+function checkPlan(){let removed=[];for(let n of planned())if(reason(n)){delete S.plan[n];removed.push(nameOf(n))}if(removed.length)notify('Saíram do quadro: '+removed.join(', '))}
+function toggle(n){if(paid(n))S.done=S.done.filter(a=>a!=n);else {S.done.push(n);delete S.plan[n]}checkPlan();closePanel();refresh()}
+function pick(n,i){let o=options(n)[i];if(!o||reason(n)||clash(n,o.code)||!available(o))return
+S.plan[n]=o.code;closePanel();refresh();notify(nameOf(n)+' entrou no quadro.')}
+function drop(n){delete S.plan[n];closePanel();refresh()}
+function reserve(c){let a=slots(c);if(a.some(s=>planned().some(n=>slots(S.plan[n]).includes(s))))return notify('Uma aula já ocupa esse horário.')
+if(a.every(s=>S.busy.includes(s)))S.busy=S.busy.filter(s=>!a.includes(s));else S.busy=[...new Set([...S.busy,...a])];refresh()}
+function manual(n){let c=$('code').value.toUpperCase().trim().replace(/[,;\s]+/g,' ');if(!valid(c))return notify('Use códigos como 246M34 ou 2T3 35T34.')
+if(!n){reserve(c);return}S.manual[n]=[c,...(S.manual[n]||[]).filter(x=>x!=c)];refresh();show(n)}
+function removeManual(n,i){let c=S.manual[n][i];if(S.plan[n]==c&&!times[n-1].some(o=>o.code==c))delete S.plan[n];S.manual[n].splice(i,1);refresh();show(n)}
+function strict(v){S.strict=!!v;render();if(openN)show(openN)}
+function archive(v){S.archive=v;refresh();if(openN)show(openN)}
+function strictBox(){return `<div class=line><label class=hint><input type=checkbox autocomplete=off data-filter=term ${S.strict?'checked':''} onchange="strict(this.checked)"> Só 2027.1 e horários manuais</label><label class=hint><input type=checkbox ${S.archive?'checked':''} ${S.strict?'disabled':''} onchange="archive(this.checked)"> Incluir códigos antigos</label></div>`}
+function chooseGroup(a){
+ let best={},low=Infinity
+ function visit(i,busy,score,path){
+ if(score>=low)return
+ if(i==a.length){low=score;best={...path};return}
+ let n=a[i],opts=options(n).filter(available)
+ if(!opts.length)return visit(i+1,busy,score,path)
+ for(let [j,o] of opts.entries()){
+ let ids=slots(o.code),penalty=ids.filter(x=>busy.has(x)).length*10000+(o.manual?0:current(o)?20:500)+j*2+(o.code.includes('N')?1:0)
+ path[n]=o.code;visit(i+1,new Set([...busy,...ids]),score+penalty,path);delete path[n]
+ }}
+ visit(0,new Set(),0,{})
+ return best
+}
+function panel(html){$('overlay').innerHTML=`<div class=shade onclick="if(event.target===this)closePanel()"><div role=dialog aria-modal=true aria-label="Detalhes" class=panel>${html}</div></div>`;document.body.style.overflow='hidden';document.querySelector('.panel button').focus()}
+function closePanel(){openN=0;$('overlay').innerHTML='';document.body.style.overflow=''}
+document.addEventListener('keydown',e=>{if(e.key=='Escape')closePanel()})
+function link(n){return `<button class="link ${paid(n)?'soft':''}" onclick="show(${n})">${paid(n)?'✓ ':''}${nameOf(n)}</button>`}
+function extra(n){return `<form class=line onsubmit="event.preventDefault();manual(${n})"><input style="flex:1;min-width:135px" id=code placeholder="Ex. 2T3 35T34" aria-label="Código de horário" required maxlength=160><button>${n?'Cadastrar horário':'Reservar'}</button></form>`}
+function offer(n,o,i){let chosen=S.plan[n]==o.code,conf=clash(n,o.code),hist=!current(o)
+return `<div class=opt><div class=bar><b>${o.code}</b><span class="pill ${hist?'past':o.manual?'':'confirmed'}">${labelFor(o)}</span></div><p>${describe(o.code)}</p>
+${o.manual?`<button class=tiny onclick="removeManual(${n},${i})">Excluir cadastro</button>`:evidence(n,o)}
+${conf?`<p class=red>${conf}</p>`:''}
+${paid(n)?'':chosen?`<button class=soft onclick="drop(${n})">✓ No quadro · retirar</button>`:`<button style="margin-top:8px" class=primary ${conf||reason(n)?'disabled':''} onclick="pick(${n},${i})">${conf?'Conflito de horário':reason(n)?'Requisito pendente':S.plan[n]?'Trocar para este horário':hist?'Simular neste horário':'Quero pegar'}</button>`}</div>`}
+function show(n){openN=n;let [code,title,h,p,t,r]=d[n-1],a=options(n),next=nums.filter(m=>req(m).includes(n)),why=reason(n),visible=a.map((o,i)=>available(o)||S.plan[n]==o.code?offer(n,o,i):'').join('')
+panel(`<div class=bar><span class=pill>${code} · ${h} h · ${t?'Optativa · '+p+'º de referência':p+'º período'}</span><button onclick="closePanel()">Fechar ×</button></div><h2>${title}</h2>
+<button class="${paid(n)?'soft':'primary'}" onclick="toggle(${n})">${paid(n)?'✓ Já paguei · desfazer':'✓ Já paguei / fui dispensado'}</button> ${S.plan[n]?`<button onclick="drop(${n})">Retirar do quadro</button>`:''}
+<h3>Pré-requisitos</h3><div class=line>${r=='-'?'Nenhum indicado na matriz':req(n).map(link).join(n==28?' ou ':' e ')}</div>
+${[22,46].includes(n)?'<p class="note warn">Código provisório do PPC. Confira o identificador no SIGAA.</p>':''}
+${n===41||n===43||n===3?'<p class=hint>Há variação de sigla entre os documentos da UFPI. Confira o código na turma.</p>':''}
+${why&&!paid(n)?`<div class="note warn">${why}. Só matérias já concluídas liberam as próximas.</div>`:''}
+${next.length?`<h3>É requisito direto de</h3><div class=line>${next.map(link).join('')}</div>`:''}
+<div class=sep></div><h3>Horários da disciplina</h3>${strictBox()}
+<p class=hint>${semesterHint(n)} <a href="https://sigaa.ufpi.br/sigaa/public/curso/turmas.jsf?id=74260&lc=pt_BR" target=_blank rel="noopener noreferrer">Consultar no SIGAA</a>.</p>
+${times[n-1].some(o=>o.old)&&!S.archive&&!S.strict?'<p class=hint>Há horários de uma matriz anterior. Ative “Incluir códigos antigos” para simular. Confira a equivalência no SIGAA.</p>':''}
+${visible}
+<h3>Adicionar outra turma</h3>${extra(n)}<p class=hint>Copie o código completo do SIGAA. Use espaços entre blocos da mesma turma. Para outras turmas, cadastre uma de cada vez.</p>`)}
+function attest(n,v){S.ok=S.ok.filter(x=>x!=n);if(v)S.ok.push(n);checkPlan();refresh();show(n)}
+
+// Selection is local to the open profile. Only completed actions are stored.
+let pickingMany=false, marked=new Set(), lastBatch=null
+function clearMarks(){pickingMany=false;marked.clear()}
+function manyLabel(ids){
+ const e=ids.filter(n=>d[n-1][4]===1).length,r=ids.length-e
+ return [r?r+(r===1?' obrigatória':' obrigatórias'):'',e?e+(e===1?' optativa':' optativas'):''].filter(Boolean).join(' · ')
+}
+function paidBar(){
+ const a=planned()
+ return a.length?`<div class="finishBar noPrint"><div><b>No meu quadro</b><small>${manyLabel(a)}</small></div><button type="button" data-batch="finish" class="soft">Já paguei as selecionadas (${a.length})</button></div>`:''
+}
+function manyFooter(){
+ const a=[...marked]
+ return `<div class=selectionCount aria-live="polite">${a.length?manyLabel(a):'Escolha as matérias que já pagou'}</div><div class=line><button type="button" data-batch="cancel">Cancelar</button><button type="button" data-batch="apply" class=primary ${a.length?'':'disabled'}>Já paguei as selecionadas (${a.length})</button></div>`
+}
+function batchTools(){
+ if(!pickingMany)return `<div class="multiIntro noPrint"><button type="button" data-batch="start" class="soft"><span aria-hidden="true">☑</span> Selecionar várias</button><small>Marque obrigatórias e optativas como pagas de uma vez.</small></div>${paidBar()}`
+ return `<div class="multiHelp noPrint"><b>Quais você já pagou?</b> Toque nas matérias. Você pode alternar entre Fluxograma e Optativas sem perder a seleção.</div><div class="multiFooter noPrint" id="manyFooter">${manyFooter()}</div>`
+}
+function selectCard(n){
+ const [code,title,h]=d[n-1],checked=marked.has(n),done=paid(n)
+ return `<button type="button" class="card multiCard" style="--c:${color(n)}" data-id="${n}" data-batch="select" aria-pressed="${checked}" ${done?'disabled':''}><span class=tag>${code}<span>${h} h</span></span><b>${title}</b><span class=multiCheck>${done?'✓ Já paga':checked?'✓ Selecionada':S.plan[n]?'+ No quadro':'+ Selecionar'}</span></button>`
+}
+function autoButton(p){
+ const g=periodGroup(p),left=g.filter(n=>!paid(n)&&!S.plan[n])
+ if(!g.length)return ''
+ const label=left.length?'Pegar todas do período':g.every(paid)?'Período concluído':'Todas no quadro'
+ return `<button type="button" class="autoPick primary noPrint" data-batch="period" data-p="${p}" ${left.length?'':'disabled'} aria-label="${label} · ${p}º período">${label}</button>`
+}
+function recordBatch(before,notice,result){
+ const item={owner:activeId,before,after:JSON.stringify(S),result}
+ lastBatch=item
+ refresh()
+ notify(notice)
+ if(before===item.after)return
+ const u=document.createElement('button')
+ u.type='button';u.textContent='Desfazer'
+ u.onclick=()=>undoBatch(item)
+ $('msg').appendChild(u)
+ clearTimeout(toast);toast=setTimeout(()=>$('msg').textContent='',8500)
+}
+function undoBatch(item){
+ if(!item||activeId!==item.owner||item.after!==JSON.stringify(S))return notify('O planejamento já mudou.')
+ const old=JSON.parse(item.before)
+ S.done=old.done;S.plan=old.plan
+ lastBatch=null;clearMarks();refresh();notify('Alteração desfeita.')
+}
+function finishBatch(ids){
+ const list=[...new Set(ids)].filter(n=>nums.includes(n)&&!paid(n))
+ if(!list.length)return
+ const before=JSON.stringify(S)
+ for(const n of list){S.done.push(n);delete S.plan[n]}
+ clearMarks()
+ const txt=list.length===1?'1 matéria marcada como paga':list.length+' matérias marcadas como pagas'
+ recordBatch(before,txt,null)
+}
+function autoReport(p){
+ const rec=lastBatch
+ if(!rec||!rec.result||rec.result.p!==p||rec.owner!==activeId||rec.after!==JSON.stringify(S))return ''
+ const {added,skipped,historic}=rec.result
+ const detail=skipped.length?`<details><summary>${skipped.length===1?'1 ficou de fora':skipped.length+' ficaram de fora'} · ver motivos</summary>${skipped.map(([n,why])=>`<div>${link(n)}<small>${why}</small></div>`).join('')}</details>`:''
+ return `<section class="autoResult noPrint" id=autoResult><div class=bar><b role=status>${p}º período · ${added===0?'Nenhuma inclusão':added===1?'1 matéria incluída':added+' matérias incluídas'}</b><div class=line>${added?'<button type="button" data-batch="revert">Desfazer</button>':''}${page===0&&planned().length?'<button type="button" onclick="go(1)">Ver meu quadro</button>':''}</div></div>${historic?'<small>Inclui horários de outros semestres para simulação.</small>':''}${detail}</section>`
+}
+// Maximize the number of compatible classes, then prefer manually entered
+// and current times. Existing classes and reserved slots remain fixed.
+function planPeriod(p){
+ const remaining=periodGroup(p).filter(n=>!paid(n)&&!S.plan[n])
+ if(!remaining.length)return
+ const together=new Set(remaining),before=JSON.stringify(S)
+ const needs=typeof joint==='undefined'?{}:joint
+ const tasks=[],unavailable=new Map()
+ for(const n of remaining){
+   const why=reason(n,together)
+   if(why){unavailable.set(n,why);continue}
+   const all=options(n),ok=all.filter(available)
+   const byTime=new Map()
+   for(const [rank,o] of ok.entries()){
+     if(!valid(o.code)||clash(n,o.code))continue
+     const at=slots(o.code),id=at.join(),cost=o.manual?0:current(o)?100:10000+rank
+     if(!byTime.has(id)||byTime.get(id).cost>cost)byTime.set(id,{at,cost,code:o.code})
+   }
+   const choices=[...byTime.values()].sort((a,b)=>a.cost-b.cost)
+   if(choices.length)tasks.push({n,choices})
+   else unavailable.set(n,!all.length?'Sem horário cadastrado':!ok.length?'Sem turma neste filtro de horários':clash(n,ok[0].code)||'Sem horário disponível')
+ }
+ tasks.sort((a,b)=>a.choices.length-b.choices.length||a.n-b.n)
+ const used=new Set(),trying={},cheapest=[0]
+ for(const t of tasks)cheapest.push(cheapest[cheapest.length-1]+t.choices[0].cost)
+ let best={},size=-1,low=Infinity
+ function visit(i,count,cost){
+   const max=count+tasks.length-i
+   if(max<size||max===size&&cost+cheapest[tasks.length]-cheapest[i]>=low)return
+   if(i===tasks.length){
+     for(const n of Object.keys(trying)){
+       const partner=needs[n]
+       if(partner&&!paid(partner)&&!S.plan[partner]&&!trying[partner])return
+     }
+     best={...trying};size=count;low=cost;return
+   }
+   const {n,choices}=tasks[i]
+   for(const o of choices){
+     if(o.at.some(s=>used.has(s)))continue
+     trying[n]=o.code;o.at.forEach(s=>used.add(s))
+     visit(i+1,count+1,cost+o.cost)
+     o.at.forEach(s=>used.delete(s));delete trying[n]
+   }
+   visit(i+1,count,cost)
+ }
+ visit(0,0,0)
+ Object.assign(S.plan,best)
+ const skipped=remaining.filter(n=>!best[n]).map(n=>{
+   const t=tasks.find(t=>t.n===n)
+   return [n,reason(n)||unavailable.get(n)||(t&&clash(n,t.choices[0].code))||'Sem combinação compatível']
+ })
+ const historic=Object.keys(best).some(n=>!options(+n).some(o=>o.code===best[n]&&current(o)))
+ const added=Object.keys(best).length
+ if(page===1&&added)mode=0
+ const title=added===0?'Nenhuma matéria disponível':added===1?'1 matéria entrou no quadro':added+' matérias entraram no quadro'
+ recordBatch(before,title+(skipped.length?' · '+skipped.length+' de fora':''),{p,added,skipped,historic})
+ const target=$('autoResult')
+ if(target&&(target.getBoundingClientRect().top<65||target.getBoundingClientRect().bottom>window.innerHeight-80))target.scrollIntoView({block:'center'})
+}
+$('planner').addEventListener('click',ev=>{
+ const b=ev.target.closest('button[data-batch]')
+ if(!b||b.disabled)return
+ const n=Number(b.dataset.id)
+ switch(b.dataset.batch){
+   case 'period':planPeriod(+b.dataset.p);break
+   case 'finish':finishBatch(planned());break
+   case 'start':
+     clearTimeout(toast);$('msg').textContent=''
+     pickingMany=true;render();break
+   case 'cancel':clearMarks();render();break
+   case 'apply':finishBatch([...marked]);break
+   case 'revert':undoBatch(lastBatch);break
+   case 'select':
+     if(!pickingMany||paid(n))break
+     if(marked.has(n))marked.delete(n);else marked.add(n)
+     b.setAttribute('aria-pressed',String(marked.has(n)))
+     b.querySelector('.multiCheck').textContent=marked.has(n)?'✓ Selecionada':S.plan[n]?'+ No quadro':'+ Selecionar'
+     $('manyFooter').innerHTML=manyFooter()
+     break
+ }
+})
+
+function periodGroup(p){return nums.filter(n=>d[n-1][4]===0&&d[n-1][3]===p)}
+function periodLock(p,group){
+ for(let i=1;i<p;i++){
+  if(periodGroup(i).some(n=>!paid(n)))return 'Conclua o '+i+'º período'
+ }
+ const blocked=group.find(n=>!paid(n)&&reason(n))
+ return blocked?reason(blocked):''
+}
+function periodControls(p,group){
+ const count=group.filter(paid).length,full=count===group.length
+ const lock=full?'':periodLock(p,group)
+ const label=full?'✓ Período pago':lock||'Já paguei o período'
+ return `<div class="periodActions" data-period="${p}"><button type="button" class="periodDone${lock?' locked':''}" onclick="bulk(${p})" ${full||lock?'disabled':''} aria-label="${p}º período · ${label}">${label}</button><button type="button" class="periodClear" title="Desmarcar o período inteiro" aria-label="Desmarcar todas as obrigatórias do ${p}º período" onclick="bulk(${p},false)" ${count?'':'disabled'}>×</button></div>`
+}
+function bulk(p,mark=true){
+ const group=periodGroup(p),before=[...S.done],priorPlan={...S.plan},owner=activeId
+ if(mark){
+   const pending=group.filter(n=>!paid(n))
+   if(!pending.length||periodLock(p,group))return
+   S.done.push(...pending)
+ }else{
+   if(!group.some(paid))return
+   S.done=S.done.filter(n=>!group.includes(n))
+ }
+ checkPlan()
+ const removed=Object.keys(priorPlan).filter(n=>!S.plan[n]).length
+ refresh()
+ const after=JSON.stringify([S.done,S.plan])
+ const details=removed?(' · '+removed+(removed===1?' matéria saiu do quadro':' matérias saíram do quadro')):''
+ notify(p+'º período '+(mark?'marcado':'desmarcado')+details)
+ const undo=document.createElement('button')
+ undo.type='button';undo.textContent='Desfazer'
+ undo.onclick=()=>{
+   if(activeId!==owner||JSON.stringify([S.done,S.plan])!==after)return
+   S.done=before;S.plan=priorPlan;refresh();notify('Alteração desfeita')
+ }
+ $('msg').appendChild(undo)
+ clearTimeout(toast);toast=setTimeout(()=>$('msg').textContent='',6500)
+}
+const statuses={done:'✓ Já paguei',chosen:'✓ No quadro',blocked:'Pré-requisito',conflict:'Choque de horário',ready:'Posso simular',unknown:'Sem horário'}
+function card(n){if(pickingMany)return selectCard(n);let [c,title,h,p,t,r]=d[n-1],s=state(n),o=options(n).find(o=>(available(o))&&!clash(n,o.code))||options(n).find(o=>available(o)),tag=cardTime(n,o),label=statuses[s]
+if(s=='blocked')label='Falta '+req(n).filter(x=>!paid(x)).map(x=>d[x-1][0]).join(n==28?' ou ':' + ')
+return `<button data-id="${n}" class="card ${s}" style="--c:${color(n)}" onclick="show(${n})"><span class=tag>${c}<span>${h} h</span></span><b>${title}</b><small>${tag}</small><span class=status>${label}</span></button>`}
+function searchText(s){
+ return norm(s).replace(/₂/g,'2').replace(/[^a-z0-9]+/g,' ').trim()
+}
+function findCourse(n,q){
+ if(!q)return true
+ const code=searchText(d[n-1][0]).replace(/ /g,'')
+ if(code.includes(q.replace(/ /g,'')))return true
+ const aliases=isCivil?{5:'alga',16:'isostatica',18:'icc',19:'edo',21:'cad',22:'resmat',30:'resmat',56:'tcc'}:{23:'edo',30:'edp'}
+ const text=searchText(nameOf(n)+' '+(aliases[n]||''))
+ const digits={i:'1',ii:'2',iii:'3',iv:'4'}
+ const tokens=text.replace(/([a-z])([1-4])\b/g,'$1 $2').split(' ').map(t=>digits[t]||t)
+ const parts=q.replace(/([a-z])([1-4])\b/g,'$1 $2').split(' ')
+ if(parts.length===1&&q.length===1)return text.includes(q)
+ return parts.every(t=>digits[t]||/^[1-4]$/.test(t)?tokens.includes(digits[t]||t):text.includes(t))
+}
+function renderCourseList(){
+const q=searchText(query)
+let ids=nums.filter(n=>d[n-1][4]===(page===0?0:1)&&findCourse(n,q)&&(filter=='all'||state(n)==filter))
+let out=''
+for(let p=1;p<=(page?1:8);p++){
+let a=ids.filter(n=>page||d[n-1][3]==p);if(!a.length)continue
+let group=periodGroup(p)
+out+=`<div class="bar period"><div class=line><h3>${page?'Optativas · '+a.length+' disciplinas':p+'º período &nbsp; <small>'+group.filter(paid).length+'/'+group.length+' pagas · '+sum(group)+' h</small>'}</h3>${page||pickingMany?'':`<button onclick="go(1);mode=${p};grid()">Ver horários</button>${!q&&filter==='all'?autoButton(p):''}`}</div>${!pickingMany&&!page&&!q&&filter=='all'?periodControls(p,group):''}</div>${page||pickingMany?'':autoReport(p)}<div class=grid>${a.map(card).join('')}</div>`}
+if(!out&&q&&nums.some(n=>d[n-1][4]===(page===0?1:0)&&findCourse(n,q)&&(filter=='all'||state(n)==filter))){
+ out=`<div class=box>Encontramos a matéria em outra aba. <button onclick="page=page===0?2:0;render()">Ver ${page===0?'optativas':'obrigatórias'}</button></div>`
+}
+$('content').innerHTML=out||'<div class=box>Nenhuma disciplina neste filtro.</div>'}
+
+
+
+let weekFit=window.matchMedia('(max-width: 820px)').matches,weekData=null
+const isCivil=d[0][0]==='DCO0054'
+const weekNames=(isCivil?
+'Semin.|Geom. D.|Metod.|Cálc. I|ALGA|Quím. G.|Quím. E.|Desenho|Sociol.|Mec. I|Física I|Cálc. II|Geologia|Prob.|Mec. II|Isost.|Física II|ICC|EDO|Ci. Mat.|CAD|ResMat I|Fís. Exp.|Cálc. N.|Fenôm.|Topo I|Arquit.|Mat. C.|Hiper I|ResMat II|Amb.|Hidrául.|Topo II|Elétrica|Hiper II|Conc. I|Solos I|Hidrol.|Adm.|Conc. II|San. I|Solos II|Inst. HS|Estradas|Edifícios|Aço/Mad.|San. II|Transp.|Pavim.|Equip.|Econ.|Plan.|Monog.|Estágio|Legis.|TCC|Pontes':
+'Semin.|Elem.|Lógica|Discreta|Metod.|Geom. E.|Geom. A.|Cálc. I|Inglês|Cálc. II|Linear I|Algorit.|Fund.|Linear II|Cálc. N.|Cálc. III|Números|Prob.|Física I|Anál. I|Anál. II|Dados|EDO|Física II|Otim.|Complex.|Álg.|Topol.|Medida|EDP|Geom. D.').split('|')
+function makeWeek(refs,bySlot,missing,historical){
+ const W=744,margin=12,head=128,rh=44,left=96,col=104,end=head+16*rh
+ const colors=['#225994','#047467','#78469b','#ad4b29','#445672','#9d325b','#316836','#5451ab','#8f6113','#126682','#633b56','#3a5d5a']
+ const ink='#153349',muted='#436076',white='#ffffff',pale='#e9f0f6'
+ const measure=document.createElement('canvas').getContext('2d')
+ const ops=[],hits=[],numbers=new Map(refs.map(([n],i)=>[n,i]))
+ const tone=n=>colors[numbers.get(n)%colors.length],num=n=>numbers.get(n)+1
+ const box=(x,y,w,h,c,r=0)=>ops.push([0,x,y,w,h,c,r])
+ function width(t,size,bold){measure.font=(bold?'bold ':'')+size+'px Arial,sans-serif';return measure.measureText(t).width}
+ function label(t,x,y,size,c=ink,bold=true,center=false,limit=0){
+ t=String(t);let w=width(t,size,bold)
+ if(limit&&w>limit){size=size*limit/w;w=limit}
+ ops.push([1,x-(center?w/2:0),y,t,size,c,bold])
+ }
+ function wrap(t,max,size){
+ let lines=[],part=''
+ for(let word of t.split(' ')){let longer=(part?part+' ':'')+word
+ if(part&&width(longer,size,true)>max){lines.push(part);part=word}else part=longer}
+ return lines.concat(part)
+ }
+ const course=isCivil?'Engenharia Civil':'Matemática · Bacharelado',ch=sum(refs.map(x=>x[0]))
+ label(course,margin+3,38,31)
+ label('UFPI   /   2027.1',W-165,37,20,'#116e69')
+ label((mode?mode+'º período · referência':'Meu horário')+'   /   '+refs.length+(refs.length==1?' matéria':' matérias')+'   /   '+ch+' h   /   '+ch/15+' créditos',margin+4,70,20,muted,false,false,706)
+ box(margin,84,W-2*margin,44,ink,7)
+ label('Hora',margin+left/2,113,21,white,true,true)
+ for(let j=0;j<6;j++)label(days[j+2],margin+left+(j+.5)*col,113,23,white,true,true)
+ for(let i=0;i<16;i++){
+ const y=head+rh*i
+ box(margin,y,720,rh,i%2?'#f5f8fb':white)
+ box(margin,y,left,rh,i<6?'#e2f1f2':i<12?'#e7eef9':'#edeaf8')
+ label(pad(i+6)+'–'+pad(i+7)+'h',margin+left/2,y+29,21,ink,true,true,87)
+ if(i)box(margin,y,720,(i==6||i==12)?3:1,(i==6||i==12)?'#8daabe':'#d3e0e7')
+ }
+ for(let j=0;j<=6;j++)box(margin+left+j*col-1,head,1,end-head,'#d3e0e7')
+ box(margin,end,720,1,'#b9cdd9')
+ const cell=(j,i)=>{const s=(j+2)+slot(i);return bySlot[s]||(!mode&&S.busy.includes(s)?[0]:[])}
+ let clashFound=false
+ for(let j=0;j<6;j++){
+ let x=margin+left+j*col
+ for(let i=0;i<16;){
+ let ns=cell(j,i),b=i+1
+ if(!ns.length){i=b;continue}
+ while(b<16&&String(cell(j,b))===String(ns))b++
+ let y=head+i*rh,h=(b-i)*rh
+ if(ns.length>1){
+ clashFound=true;box(x+3,y+3,col-6,h-6,'#ffddae',6)
+ label(ns.map(num).join(' + '),x+col/2,y+h/2+7,20,'#793000',true,true,91)
+ }else if(!ns[0]){
+ box(x+3,y+3,col-6,h-6,'#dce5ec',5)
+ label('Reserva',x+col/2,y+h/2+7,19,muted,true,true,90)
+ }else{
+ let n=ns[0],short=weekNames[n-1]||('Opt. '+num(n))
+ box(x+3,y+3,col-6,h-6,tone(n),6)
+ if(h>=2*rh){
+ label(num(n),x+col/2,y+h/2-7,19,white,true,true)
+ label(short,x+col/2,y+h/2+19,22,white,true,true,90)
+ }else label(short,x+col/2,y+h/2+7,21,white,true,true,90)
+ }
+ i=b
+ }
+ }
+ let bottom=end+20
+ for(let k=0;k<refs.length;k+=2){
+ let rowH=0
+ for(let j=0;j<2;j++){
+ let rec=refs[k+j];if(!rec)continue
+ let [n,c]=rec,x=margin+3+j*362,lines=wrap(nameOf(n),304,20)
+ box(x,bottom,34,30,tone(n),6);label(num(n),x+17,bottom+22,19,white,true,true)
+ lines.forEach((s,i)=>label(s,x+44,bottom+22+i*23,20,ink,true,false,305))
+ let v=lines.length*23+12
+ label(c+' · '+labelFor(classOption(n,c),true),x+44,bottom+v+9,17,muted,false,false,305)
+ rowH=Math.max(rowH,v+22)
+ hits.push({x,y:bottom,w:354,h:v+20,n})
+ }
+ bottom+=rowH+4
+ }
+ const notes=[]
+ if(clashFound)notes.push('Laranja indica conflito. Os números identificam as matérias.')
+ if(missing.length)notes.push('Sem horário no filtro: '+missing.map(n=>d[n-1][0]).join(', ')+'.')
+ if(historical)notes.push('Simulação com horários históricos ou sem confirmação para 2027.1.')
+ if(!refs.length&&!mode)notes.push('Escolha matérias no fluxograma para preencher a semana.')
+ if(notes.length){box(margin,bottom,720,1,'#cddce6');bottom+=9}
+ for(let t of notes)for(let l of wrap(t,705,17)){label(l,16,bottom+17,17,muted,false);bottom+=21}
+ return {W,H:bottom+12,ops,hits,head,rh,left,margin,col,bySlot,refs}
+}
+function paintWeek(w){
+ const canvas=document.createElement('canvas')
+ const scale=Math.min(3,Math.sqrt(10000000/(w.W*w.H)),7900/w.H)
+ canvas.width=Math.round(w.W*scale);canvas.height=Math.round(w.H*scale)
+ const ctx=canvas.getContext('2d')
+ ctx.scale(scale,scale);ctx.fillStyle='#fff';ctx.fillRect(0,0,w.W,w.H)
+ for(let [kind,x,y,a,b,c,r] of w.ops){
+ ctx.fillStyle=c
+ if(kind){ctx.font=(r?'bold ':'')+b+'px Arial,sans-serif';ctx.fillText(a,x,y)}
+ else if(!r)ctx.fillRect(x,y,a,b)
+ else{ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+a,y,x+a,y+b,r);ctx.arcTo(x+a,y+b,x,y+b,r);ctx.arcTo(x,y+b,x,y,r);ctx.arcTo(x,y,x+a,y,r);ctx.closePath();ctx.fill()}
+ }
+ return canvas
+}
+function weekTap(e){
+ const w=weekData,rect=e.target.getBoundingClientRect()
+ let x=(e.clientX-rect.left)*w.W/rect.width,y=(e.clientY-rect.top)*w.H/rect.height
+ let hit=w.hits.find(h=>x>=h.x&&x<h.x+h.w&&y>=h.y&&y<h.y+h.h)
+ if(hit){show(hit.n);return}
+ let i=Math.floor((y-w.head)/w.rh),j=Math.floor((x-w.margin-w.left)/w.col)
+ if(i<0||i>15||j<0||j>5)return
+ let s=(j+2)+slot(i),ns=w.bySlot[s]||[]
+ if(ns.length==1)show(ns[0])
+ else if(ns.length)panel('<button onclick="closePanel()">Fechar ×</button><h2>Matérias no mesmo horário</h2>'+ns.map(link).join(' '))
+ else if(!mode)reserve(s)
+}
+function switchWeek(fit){
+ weekFit=fit
+ $('weekLayout').classList.toggle('fits',fit)
+ $('fitWeek').setAttribute('aria-pressed',String(fit))
+ $('editWeek').setAttribute('aria-pressed',String(!fit))
+ if(!fit)$('weekLayout').querySelector('.scroll').scrollLeft=0
+ $('weekTip').textContent=fit?'Toque na aula para ver detalhes. Toque num espaço livre para reservar ou liberar o horário.':'Deslize para os lados na tabela. Toque em + para reservar um horário.'
+ if(mode)$('weekTip').textContent='Simulação das obrigatórias. Toque numa matéria para consultar as opções.'
+}
+function focusWeek(){
+ const view=$('weekFocus')
+ view.hidden=false;document.body.style.overflow='hidden'
+ $('weekLarge').src=$('weekPicture').src
+ $('weekClose').focus()
+}
+function dismissWeek(){
+ if(!$('weekFocus')||$('weekFocus').hidden)return
+ $('weekFocus').hidden=true;document.body.style.overflow=''
+ $('weekOpen').focus()
+}
+document.addEventListener('keydown',e=>{if(e.key=='Escape')dismissWeek()})
+function saveWeek(ext){
+ const w=weekData,link=document.createElement('a')
+ link.download='Horario-'+(isCivil?'Civil':'Matematica')+'-2027-1'+(mode?'-P'+mode:'')+'.'+ext
+ if(ext=='png')link.href=$('weekPicture').src
+ else link.href=URL.createObjectURL(weekPdf(w))
+ document.body.appendChild(link);link.click();link.remove()
+ if(ext=='pdf')setTimeout(()=>URL.revokeObjectURL(link.href),60000)
+}
+
+
+function weekPdf(w){
+ // Single A4 sheet. All commands and strings are encoded as ASCII, with WinAnsi hex text.
+ const f=v=>String(+v.toFixed(3)),sc=Math.min(555/w.W,800/w.H)
+ let list=['q',f(sc)+' 0 0 '+f(sc)+' '+f((595-w.W*sc)/2)+' '+f(820-w.H*sc)+' cm']
+ const hex=s=>Array.from(s,ch=>{let v=ch.charCodeAt(0);return (ch=='–'?150:ch=='₂'?50:v<256?v:45).toString(16).padStart(2,'0')}).join('')
+ for(let [kind,x,y,a,b,c,r] of w.ops){
+ list.push([1,3,5].map(i=>f(parseInt(c.slice(i,i+2),16)/255)).join(' ')+' rg')
+ if(kind)list.push('BT /'+(r?'F2':'F1')+' '+f(b)+' Tf '+f(x)+' '+f(w.H-y)+' Td <'+hex(a)+'> Tj ET')
+ else list.push([x,w.H-y-b,a,b].map(f).join(' ')+' re f')
+ }
+ list.push('Q')
+ const stream=list.join('\n')+'\n',objects=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Count 1 /Kids [3 0 R] >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>','<< /Length '+stream.length+' >>\nstream\n'+stream+'endstream']
+ let raw='%PDF-1.4\n',offsets=[]
+ objects.forEach((s,i)=>{offsets.push(raw.length);raw+=(i+1)+' 0 obj\n'+s+'\nendobj\n'})
+ const start=raw.length
+ raw+='xref\n0 7\n0000000000 65535 f \n'+offsets.map(i=>String(i).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size 7 /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF\n'
+ return new Blob([raw],{type:'application/pdf'})
+}
+function weekControls(){
+ return `<div class="weekControls noPrint">
+ <div class="weekToggle"><button id=fitWeek onclick="switchWeek(true)">Semana inteira</button><button id=editWeek onclick="switchWeek(false)">Tabela detalhada</button></div>
+ <div class="weekActions"><button id=weekOpen onclick="focusWeek()">Tela cheia</button><button onclick="saveWeek('png')">Salvar PNG</button><button onclick="saveWeek('pdf')">Baixar PDF</button><button onclick="window.print()">Imprimir</button></div></div>
+ <div id=weekFocus hidden role=dialog aria-modal=true aria-label="Semana inteira">
+ <div class=weekFrame><img id=weekLarge alt="Quadro semanal completo"></div>
+ <div class=weekActions><button id=weekClose onclick="dismissWeek()">Voltar</button><button class=primary onclick="saveWeek('png')">Salvar PNG</button><button onclick="saveWeek('pdf')">Baixar PDF</button></div></div>`
+}
+function prepareWeek(refs,bySlot,missing,historical){
+ weekData=makeWeek(refs,bySlot,missing,historical)
+ const pic=$('weekPicture')
+ pic.src=paintWeek(weekData).toDataURL('image/png')
+ pic.onclick=weekTap
+ switchWeek(weekFit)
+}
+
+
+function grid(){
+document.body.classList.add("weekPrint")
+let a=planned(),bySlot={},missing=[],refs=[]
+if(mode){a=nums.filter(n=>n<=31&&d[n-1][3]==mode)}
+let sample=mode?chooseGroup(a):{}
+for(let n of a){let c=mode?sample[n]:S.plan[n]
+if(!c){missing.push(n);continue}refs.push([n,c]);for(let s of slots(c)){if(!bySlot[s])bySlot[s]=[];bySlot[s].push(n)}}
+function cell(s){let ns=bySlot[s]||[];if(ns.length)return `<td style="${ns.length>1?'background:#ffbd74':''}">${ns.map(n=>`<button class=taken style="--c:${color(n)};height:auto" onclick="show(${n})">${nameOf(n)}</button>`).join('')}</td>`
+return `<td>${mode?'':`<button aria-label="${days[s[0]]} ${clock(idx(s))}" class="${S.busy.includes(s)?'busy':'free'}" onclick="reserve('${s}')">${S.busy.includes(s)?'Reservado':'+'}</button>`}</td>`}
+let rows=hours.map(i=>`<tr class="${i==6||i==12?'shift':''}"><th>${clock(i)}–${clock(i+1)}<br><small>${slot(i)}</small></th>${[2,3,4,5,6,7].map(j=>cell(j+slot(i))).join('')}</tr>`).join('')
+let total=sum(planned()),historical=false
+let lines=refs.map(([n,c])=>{let o=options(n).find(x=>x.code==c);if(!current(o))historical=true;return `<div class=item><button onclick="show(${n})">${nameOf(n)}</button><p>${c} · ${d[n-1][2]} h</p><small class="${current(o)?'':'red'}">${labelFor(o)}</small> ${mode?'':`<button style="float:right" class="tiny red" onclick="drop(${n})">Retirar</button>`}</div>`}).join('')
+$('content').innerHTML=`<div class=bar><h2>${mode?mode+'º período · referência':'Meu quadro · 2027.1'}</h2><div class="line noPrint"><select aria-label="Visualizar quadro" onchange="mode=+this.value;grid()"><option value=0>Meu quadro</option>${hours.slice(1,9).map(p=>`<option value=${p} ${mode==p?'selected':''}>${p}º período · referência</option>`).join('')}</select></div></div>
+<div class=weekNotes>${historical?'<p class="note warn">Simulação com horários históricos ou sem confirmação para 2027.1. Confira a origem de cada horário na lista.</p>':''}
+${mode?strictBox():`<div class="line noPrint"><button class=primary onclick="go(0)">+ Escolher matérias</button><button onclick="go(2)">+ Optativa</button></div>`}
+</div>
+${mode?autoButton(mode):paidBar()}
+${autoReport(mode||(lastBatch&&lastBatch.result?lastBatch.result.p:0))}
+${weekControls()}<p id=weekTip></p>
+<div id=weekLayout class=schedule><img id=weekPicture alt="Semana de segunda a sábado, das 6h às 22h"><div class=scroll><table><thead><tr><th>Horário</th>${days.slice(2).map((a,i)=>`<th>${a} · ${i+2}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>
+<div class="box side"><h3>${mode?'Horários de referência':planned().length+' matérias · '+total+' h · '+total/15+' créditos'}</h3>
+${!mode&&total>330?'<p class=red>Acima das 330 h por período indicadas no PPC. Consulte a coordenação.</p>':''}
+${lines||'<p>Nenhuma aula no quadro.</p>'}
+${missing.length?'<h3>Sem horário neste filtro</h3>'+missing.map(link).join(''):''}
+${mode?'<p><button onclick="mode=0;grid()">Voltar ao meu quadro</button></p>':`<div class=noPrint><div class=sep></div><h3>Reservar horários</h3><p class=hint>Ex. 246T34 bloqueia segundas, quartas e sextas das 14h às 16h. Repita para liberar.</p>${extra(0)}<p><button class=tiny onclick="S.busy=[];refresh()">Liberar reservas (${S.busy.length})</button></p><button class=red onclick="if(confirm('Retirar todas as aulas? As matérias pagas serão mantidas.')){S.plan={};refresh()}">Limpar aulas</button></div>`}</div></div>`
+ prepareWeek(refs,bySlot,missing,historical)
+}
+
+
+function progress(){
+let a=S.done.filter(n=>n<=31),b=S.done.filter(n=>n>31)
+$('content').innerHTML=`<h2>Meu progresso · <span id="who"></span></h2><div class=box><h3>Obrigatórias · ${a.length} de 31</h3><progress value=${sum(a)} max=2355></progress><p>${sum(a)} / 2.355 h</p><h3>Optativas · ${b.length} concluídas</h3><progress value=${sum(b)} max=150></progress><p>${sum(b)} / 150 h mínimas</p><p>${credits()} créditos estimados em disciplinas. As horas de atividades são acompanhadas separadamente.</p>
+<details><summary>Revisar concluídas</summary><div class=line>${S.done.map(link).join('')||'Nenhuma marcada.'}</div></details></div>
+<div class=box><h3>Salvar e transferir</h3><p>As alterações são salvas nesta conta. Para continuar em outro aparelho, entre no mesmo site com seu usuário e senha. Para trazer dados da versão anterior, exporte o progresso no arquivo antigo e importe aqui o JSON do mesmo curso.</p><div class=line><button class=primary onclick="backup()">Exportar progresso</button><button onclick="$('restore').click()">Importar progresso</button><input hidden id=restore type=file accept=".json" onchange="restoreFile(this.files[0])"></div></div>
+<div class=box><h3>Atividades validadas · 525 h</h3><p>Anote somente as horas reconhecidas pela UFPI.</p><form onsubmit="event.preventDefault();S.ace=+$('ace').value;S.ac=+$('ac').value;refresh();notify('Horas registradas')"><label>Extensão (ACE) · 315 h <input id=ace style="width:95px" type=number required min=0 max=9999 value="${S.ace}"></label><p><label>Complementares (AC) · 210 h <input style="width:95px" id=ac type=number required min=0 max=9999 value="${S.ac}"></label></p><button class=primary>Salvar horas</button></form><div class=sep></div><h3>Total estimado · ${sum(a)+Math.min(150,sum(b))+Math.min(315,S.ace)+Math.min(210,S.ac)} / 3.030 h</h3><p class=hint>O total considera o limite de cada grupo. O histórico acadêmico determina a integralização.</p></div>
+<div class=box><h3>Base curricular e horários</h3><p>Resolução CEPEX/UFPI nº 989/2026, itens 3.2 e 8. O PPC é destinado aos ingressantes a partir de 2026.1. Quem entrou antes pode ter outra matriz. O quadro mostra as exigências no percurso novo, sem presumir equivalências externas.</p><p>${coverage()}</p><p>O filtro “Só 2027.1 e horários manuais” começa desmarcado sempre que você abre o curso. Marque-o para ocultar as sugestões históricas sem retirar as aulas escolhidas.</p><p>Depois dos horários manuais e de 2027.1, aparecem os horários que se repetiram em mais semestres. Em caso de empate, vem primeiro o mais recente. Cada semestre conta uma vez. Um registro isolado aparece só como referência. Confira os semestres e as fontes nos detalhes da matéria.</p><p> Quando o SIGAA retorna novas turmas, a consulta do curso tem prioridade sobre os registros por docente para o mesmo código. Um registro por docente pode pertencer a outro curso ou turno. A ausência de horário aqui não significa que a disciplina deixou de ser ofertada.</p><p>As referências de códigos antigos são opcionais. Confira as equivalências e os códigos provisórios do PPC no SIGAA.</p></div>
+<details class=box><summary>Como interpretar os pré-requisitos</summary><p>Nas alternativas de currículos anteriores, a tela principal mostra apenas o percurso da matriz nova. Em Topologia dos Espaços Métricos, o PPC admite Análise II ou Cálculo II. Para EDO, considerei Álgebra Linear I e Cálculo II. Para a introdução a EDP, considerei Cálculo III e EDO. Só marque dispensas reconhecidas.</p></details>`}
+function render(){
+ $('planner').classList.toggle('picking',pickingMany&&(page===0||page===2))
+ for(const n of marked)if(paid(n))marked.delete(n)
+ if(lastBatch&&lastBatch.after!==JSON.stringify(S))lastBatch=null
+document.body.classList.toggle('weekPrint',page===1)
+$('tabs').innerHTML=['Fluxograma','Horários'+(planned().length?' ('+planned().length+')':''),'Optativas','Meu progresso'].map((t,i)=>`<button class="${i==page?'on':''}" onclick="go(${i})">${t}</button>`).join('')
+$('stats').innerHTML=[[S.done.filter(n=>n<=31).length+'/31','Obrigatórias pagas'],[sum(S.done.filter(n=>n>31))+' h','Optativas pagas'],[sum(planned())+' h','No quadro']].map(([v,k])=>`<div class=metric><b>${v}</b>${k}</div>`).join('')
+$('tools').innerHTML=''
+if(page==1)return grid()
+if(page==3){progress();$('who').textContent=activeName;return}
+$('tools').innerHTML=`<div class=bar><h2>${page?'Optativas · mínimo de 150 h':'Fluxograma do curso'}</h2><button class=primary onclick="go(1)">Ver meu quadro</button></div>
+${batchTools()}
+<div class=note><b>Matriz 2026 · 8 períodos · Diurno</b><br>${page?'As optativas mostram o período de referência do PPC. A oferta pode variar.':'Toque em uma matéria para marcar “Já paguei” ou montar seu quadro. As cinzas ainda têm pré-requisitos pendentes.'} <br>${coverage()}</div>
+<div class=line><input type=search id=search placeholder="Nome ou código" aria-label="Nome ou código" autocomplete="off" autocapitalize="none" spellcheck="false"><select aria-label="Filtrar situação" id="courseStatus"><option value=all>Todas as situações</option>${Object.keys(statuses).map(k=>`<option value=${k} ${filter==k?'selected':''}>${statuses[k]}</option>`).join('')}</select>${strictBox()}</div>
+<div class=legend>${areas.map((a,i)=>`<span style="--c:${colors[i]}">${a}</span>`).join('')}</div>`
+const field=$('search')
+field.value=query
+field.addEventListener('input',()=>{query=field.value;renderCourseList()})
+field.addEventListener('search',()=>{if(field.value!==query){query=field.value;renderCourseList()}})
+$('courseStatus').addEventListener('change',e=>{filter=e.target.value;renderCourseList()})
+renderCourseList()}
+function go(i){if(i===1||i===3)clearMarks();page=i;mode=0;query='';filter='all';render();window.scrollTo(0,0)}
+function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({...storedState(),course:S.course||key})],{type:'application/json'}));a.download='Matematica-'+activeName.replace(/ /g,'-')+'-2027.1.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+function validate(v){
+let before=S
+if(v.course!=='mat-2026'||typeof v.archive!='boolean'||[v.ac,v.ace].some(x=>!Number.isInteger(x)||x<0||x>9999))throw Error()
+try{
+for(let k of ['done','ok'])if(!Array.isArray(v[k])||v[k].some(n=>!nums.includes(n))||new Set(v[k]).size!=v[k].length)throw Error()
+if(!Array.isArray(v.busy)||!v.busy.every(s=>typeof s=='string'&&s.length==3&&valid(s))||typeof v.strict!='boolean')throw Error()
+for(let k of ['manual','plan'])if(!v[k]||typeof v[k]!='object'||Array.isArray(v[k])||Object.keys(v[k]).some(n=>!nums.includes(+n)||String(+n)!=n))throw Error()
+for(let a of Object.values(v.manual))if(!Array.isArray(a)||!a.every(valid))throw Error()
+S=v
+for(let n of planned())if(!valid(S.plan[n])||!options(n).some(o=>o.code==S.plan[n])||clash(n,S.plan[n])||reason(n))throw Error()
+return v
+}finally{S=before}}
+async function restoreFile(file){if(!file)return;let owner=activeId;try{if(file.size>128000)throw Error();let v=checkedState(JSON.parse(await file.text()));if(!owner||activeId!==owner)return;if(confirm('Substituir o progresso de '+activeName+' pelo arquivo selecionado?')){S=v;refresh();notify('Arquivo importado. Confira o status de salvamento.')}}catch(e){notify('Arquivo inválido ou com horários incompatíveis.')}}
+</script>
+<script src="conta.js"></script>
+<script src="planner.js"></script>
+</body></html>
